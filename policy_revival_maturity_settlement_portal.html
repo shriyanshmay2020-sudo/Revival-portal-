@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Policy Revival & Maturity Settlement Portal | Reliance Nippon Life Insurance</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              800: '#102A43',
+              900: '#0B1D33',
+              950: '#071426',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+
+    /* Smooth card selection transitions */
+    .option-card {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-card:hover {
+      border-color: #94a3b8;
+    }
+    .option-card.selected {
+      border-color: #0B1D33;
+      background-color: #f8fafc;
+      box-shadow: 0 0 0 2px rgba(11, 29, 51, 0.14), 0 8px 20px -6px rgba(11, 29, 51, 0.12);
+    }
+
+    /* Smooth expand for conditional date picker */
+    .collapsible {
+      overflow: hidden;
+      transition: max-height 0.3s ease, opacity 0.25s ease, margin-top 0.25s ease;
+    }
+    .collapsible.collapsed {
+      max-height: 0;
+      opacity: 0;
+      margin-top: 0;
+      pointer-events: none;
+    }
+    .collapsible.expanded {
+      max-height: 360px;
+      opacity: 1;
+      margin-top: 1rem;
+    }
+
+    /* Subtle pulse for live indicator */
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .pulse-dot {
+      animation: softPulse 1.8s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP BRAND HEADER & TRUST BAR -->
+  <header class="bg-navy-900 text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Logo SVG + Company Name -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
+          <!-- Clean Corporate Shield SVG Logo -->
+          <svg class="w-6 h-6 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"></path>
+            <path d="M9 12l2 2 4-4"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="font-bold text-sm sm:text-base tracking-tight leading-tight">
+            Reliance Nippon Life Insurance
+          </div>
+          <div class="text-[11px] text-slate-300 leading-tight mt-0.5">
+            Centralized Revival &amp; Maturity Settlement Cell (Head Office)
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Prototype Badge -->
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/10 border border-white/20 text-slate-100">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-dot"></span>
+        Policy Servicing Portal &bull; Demo Prototype
+      </span>
+    </div>
+
+    <!-- Urgency Countdown Banner -->
+    <div id="countdownBanner" class="bg-gradient-to-r from-amber-600 via-amber-500 to-red-600 text-white border-t border-white/15">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+        <div class="flex items-center gap-2 font-semibold">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>Special Fee-Waiver Window Closes In:</span>
+        </div>
+        <div class="flex items-center gap-1.5 font-mono font-bold tracking-wider bg-black/20 px-2.5 py-1 rounded-lg">
+          <span id="timerDays">02</span><span class="text-[10px] font-sans font-medium opacity-85">d</span>
+          <span>:</span>
+          <span id="timerHours">14</span><span class="text-[10px] font-sans font-medium opacity-85">h</span>
+          <span>:</span>
+          <span id="timerMinutes">22</span><span class="text-[10px] font-sans font-medium opacity-85">m</span>
+          <span>:</span>
+          <span id="timerSeconds">00</span><span class="text-[10px] font-sans font-medium opacity-85">s</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <!-- ============================================================ -->
+    <!-- VIEW 1: ACTIVE PORTAL (POLICY SUMMARY + 3-STEP SELECTION)    -->
+    <!-- ============================================================ -->
+    <div id="activePortalView" class="space-y-6">
+
+      <!-- Officer Card & One-Time Link Security Pill -->
+      <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-full bg-navy-900 text-white font-bold text-base flex items-center justify-center shrink-0 shadow-sm">
+            AS
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="font-bold text-slate-900 text-sm sm:text-base">Abhishek Shrivastava</h2>
+              <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                Verified Officer
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 font-medium">
+              Senior Policy Servicing &amp; Revival Officer
+            </p>
+            <p class="text-xs text-slate-500">
+              Centralized Revival &amp; Maturity Settlement Cell (Head Office)
+            </p>
+          </div>
+        </div>
+
+        <button type="button" id="simulateBackBtn" class="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 px-3 py-2 rounded-xl transition cursor-pointer shrink-0">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          Simulate Link Close / Back
+        </button>
+      </section>
+
+      <!-- Policy Summary Card (Read-Only) -->
+      <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-slate-50 border-b border-slate-200 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h1 class="text-base sm:text-lg font-bold text-navy-900">Policy Summary (Read-Only)</h1>
+            <p class="text-xs text-slate-500">Secured one-time snapshot prepared for policyholder review</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-red-50 text-red-700 border border-red-200">
+            <span class="w-2 h-2 rounded-full bg-red-500"></span>
+            Force Lapsed (Archived)
+          </span>
+        </div>
+
+        <div class="p-5">
+          <!-- Optional Personalized Policyholder Row (hidden automatically when n and p are both empty) -->
+          <div id="clientIdentityRow" class="hidden mb-4 pb-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <div id="clientNameWrap" class="hidden">
+              <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Policyholder Name</p>
+              <p id="clientNameDisplay" class="text-sm sm:text-base font-bold text-navy-900 mt-0.5"></p>
+            </div>
+            <div id="policyNumberWrap" class="hidden">
+              <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Policy Number</p>
+              <p id="policyNumberDisplay" class="text-sm sm:text-base font-mono font-bold text-navy-900 mt-0.5"></p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+              <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Policy Year</p>
+              <p class="text-base sm:text-lg font-bold text-slate-900 mt-1">2017</p>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+              <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Policy Term</p>
+              <p class="text-base sm:text-lg font-bold text-slate-900 mt-1">10 Years</p>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+              <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">PPT</p>
+              <p class="text-base sm:text-lg font-bold text-slate-900 mt-1">5 Years</p>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+              <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">1st Premium Paid</p>
+              <p class="text-base sm:text-lg font-bold text-navy-900 mt-1">₹50,000</p>
+            </div>
+          </div>
+
+          <!-- Auto-Refund Notice -->
+          <div class="mt-4 rounded-xl bg-amber-50 border border-amber-200 p-3.5 flex items-start gap-3">
+            <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <p class="text-xs sm:text-sm text-amber-900 leading-relaxed">
+              <span class="font-semibold">Auto-Refund Notice:</span> If no action is taken, a 10% refund (<span class="font-bold">₹5,000</span>) will be dispatched via Demand Draft (DD) within <span class="font-semibold">45 days</span> to your registered address, and the policy will permanently close.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Validation Error Banner (Hidden by default) -->
+      <div id="validationAlert" class="hidden rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700 font-medium flex items-center gap-2.5" role="alert">
+        <svg class="w-5 h-5 shrink-0 text-red-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <span id="validationText">Please complete all required selections before confirming.</span>
+      </div>
+
+      <!-- STEP 1: SELECT REVIVAL OPTION -->
+      <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded-full bg-navy-900 text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Select Revival Option</h2>
+            <p class="text-xs text-slate-500">Choose how you would like to revive and settle your policy</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Option A: Partial Revival -->
+          <label class="option-card relative block rounded-2xl border-2 border-slate-200 p-4 sm:p-5 cursor-pointer" data-group="revivalOption">
+            <input type="radio" name="revivalOption" value="Partial Revival (3-Year Term) — Pay ₹1,00,000" class="sr-only" />
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-slate-500">Option A</span>
+                <h3 class="text-base font-bold text-navy-900 mt-0.5">Partial Revival (3-Year Term)</h3>
+              </div>
+              <span class="check-indicator w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0 mt-1">
+                <span class="w-2.5 h-2.5 rounded-full bg-navy-900 hidden"></span>
+              </span>
+            </div>
+
+            <div class="mt-4 space-y-2.5 text-sm">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                <span class="text-slate-600">Amount to Pay</span>
+                <span class="font-bold text-slate-900">₹1,00,000</span>
+              </div>
+              <p class="text-xs text-slate-500 -mt-1.5">2 remaining premiums to complete 3 years</p>
+              <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                <span class="text-slate-600">Est. Maturity</span>
+                <span class="font-bold text-emerald-700">₹2,30,000 – ₹2,40,000</span>
+              </div>
+              <div class="flex items-center justify-between pt-0.5">
+                <span class="text-slate-600">Late Fee (3-Day Window)</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+                  ₹0 Waived
+                </span>
+              </div>
+            </div>
+          </label>
+
+          <!-- Option B: Full Maturity Settlement -->
+          <label class="option-card relative block rounded-2xl border-2 border-slate-200 p-4 sm:p-5 cursor-pointer" data-group="revivalOption">
+            <input type="radio" name="revivalOption" value="Full Maturity Settlement (5-Year Term) — Pay ₹2,00,000" class="sr-only" />
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-slate-500">Option B</span>
+                  <span class="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full bg-navy-900 text-white">Best Value</span>
+                </div>
+                <h3 class="text-base font-bold text-navy-900 mt-0.5">Full Maturity Settlement (5-Year Term)</h3>
+              </div>
+              <span class="check-indicator w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0 mt-1">
+                <span class="w-2.5 h-2.5 rounded-full bg-navy-900 hidden"></span>
+              </span>
+            </div>
+
+            <div class="mt-4 space-y-2.5 text-sm">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                <span class="text-slate-600">Amount to Pay</span>
+                <span class="font-bold text-slate-900">₹2,00,000</span>
+              </div>
+              <p class="text-xs text-slate-500 -mt-1.5">4 remaining premiums to complete full term</p>
+              <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                <span class="text-slate-600">Est. Maturity (90 Days)</span>
+                <span class="font-bold text-emerald-700">₹3,95,000 – ₹4,15,000</span>
+              </div>
+              <div class="flex items-center justify-between pt-0.5">
+                <span class="text-slate-600">Late Fee (3-Day Window)</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+                  ₹0 Waived
+                </span>
+              </div>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <!-- STEP 2: SELECT MODE OF PROCESS -->
+      <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded-full bg-navy-900 text-white text-xs font-bold flex items-center justify-center shrink-0">2</span>
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Select Mode of Process</h2>
+            <p class="text-xs text-slate-500">Choose your preferred channel to complete the official paperwork</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Mode 1: Head Office Visit -->
+          <label class="option-card block rounded-2xl border-2 border-slate-200 p-4 cursor-pointer" data-group="processMode">
+            <input type="radio" name="processMode" value="Head Office Physical Visit" class="sr-only" />
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-slate-100 text-navy-900 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 21h18"></path>
+                  <path d="M5 21V7l8-4v18"></path>
+                  <path d="M19 21V11l-6-4"></path>
+                </svg>
+              </div>
+              <div class="flex-1">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="text-sm sm:text-base font-bold text-slate-900">Head Office Physical Visit</h3>
+                  <span class="check-indicator w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-navy-900 hidden"></span>
+                  </span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                  Process in person at the centralized Head Office revival desk with full documentation support.
+                </p>
+              </div>
+            </div>
+          </label>
+
+          <!-- Mode 2: Assisted Online via CRM -->
+          <label class="option-card block rounded-2xl border-2 border-slate-200 p-4 cursor-pointer" data-group="processMode">
+            <input type="radio" name="processMode" value="Assisted Online via CRM (Abhishek Shrivastava)" class="sr-only" />
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+              </div>
+              <div class="flex-1">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="text-sm sm:text-base font-bold text-slate-900">Assisted Online via CRM (Abhishek Shrivastava)</h3>
+                  <span class="check-indicator w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-navy-900 hidden"></span>
+                  </span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                  Guided official process &amp; registered payment link over call without visiting a branch.
+                </p>
+              </div>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <!-- STEP 3: TIMELINE / PREFERRED DATE -->
+      <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded-full bg-navy-900 text-white text-xs font-bold flex items-center justify-center shrink-0">3</span>
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Timeline / Preferred Date</h2>
+            <p class="text-xs text-slate-500">Select when you plan to initiate the revival process</p>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <!-- Default: Within 3-Day Window -->
+          <label class="option-card selected block rounded-xl border-2 border-slate-200 p-4 cursor-pointer" data-group="timelineOption">
+            <input type="radio" name="timelineOption" value="within" checked class="sr-only" />
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="check-indicator w-5 h-5 rounded-full border-2 border-navy-900 flex items-center justify-center shrink-0">
+                  <span class="w-2.5 h-2.5 rounded-full bg-navy-900"></span>
+                </span>
+                <div>
+                  <span class="font-bold text-sm text-slate-900">Within 3-Day Waiver Window (₹0 Late Fee)</span>
+                  <p class="text-xs text-slate-500 mt-0.5">Recommended — saves late interest &amp; revival penalty charges</p>
+                </div>
+              </div>
+              <span class="hidden sm:inline-flex px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 shrink-0">
+                ₹0 Extra
+              </span>
+            </div>
+          </label>
+
+          <!-- Second Option: After 3-Day Window -->
+          <label class="option-card block rounded-xl border-2 border-slate-200 p-4 cursor-pointer" data-group="timelineOption">
+            <input type="radio" name="timelineOption" value="after" class="sr-only" />
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="check-indicator w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0">
+                  <span class="w-2.5 h-2.5 rounded-full bg-navy-900 hidden"></span>
+                </span>
+                <div>
+                  <span class="font-bold text-sm text-slate-900">After 3-Day Window (Choose Preferred Date)</span>
+                  <p class="text-xs text-slate-500 mt-0.5">Schedule a later callback/processing date</p>
+                </div>
+              </div>
+              <span class="hidden sm:inline-flex px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 shrink-0">
+                Charges Apply
+              </span>
+            </div>
+          </label>
+        </div>
+
+        <!-- Conditional Date Picker + Warning -->
+        <div id="customDateWrapper" class="collapsible collapsed">
+          <div class="rounded-xl border border-amber-200 bg-amber-50 p-4 space-y-3">
+            <div>
+              <label for="preferredDateInput" class="block text-xs font-bold text-slate-800 uppercase tracking-wide mb-1.5">
+                Preferred Processing Date
+              </label>
+              <input
+                type="date"
+                id="preferredDateInput"
+                class="w-full sm:w-64 px-3.5 py-2.5 rounded-xl border border-amber-300 bg-white text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
+              />
+            </div>
+            <div class="flex items-start gap-2.5 text-xs sm:text-sm text-amber-900">
+              <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              <p class="leading-relaxed">
+                <span class="font-semibold">Note:</span> Processing after the 3-day waiver window attracts approx. <span class="font-bold">₹28,000 – ₹35,000</span> in late interest &amp; revival charges.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINAL ACTION CTA -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <p class="text-xs text-slate-500 text-center sm:text-left leading-relaxed">
+          By clicking confirm, your preference is logged for official follow-up. No payment is collected on this demo portal.
+        </p>
+        <button
+          type="button"
+          id="confirmBtn"
+          class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer shrink-0"
+        >
+          <span>Confirm My Preference</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- VIEW 2: CONFIRMATION RECEIPT SCREEN                          -->
+    <!-- ============================================================ -->
+    <section id="confirmationView" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="bg-emerald-600 text-white px-6 py-7 text-center">
+        <div class="w-14 h-14 mx-auto rounded-full bg-white/20 flex items-center justify-center mb-3">
+          <svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-bold">Preference Confirmed Successfully</h2>
+        <p class="text-emerald-50 text-sm mt-1">Your one-time link has now been locked for security.</p>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <!-- Reference ID Banner -->
+        <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-50 border border-slate-200 p-4">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Reference ID</p>
+            <p id="refIdDisplay" class="text-lg font-mono font-bold text-navy-900 mt-0.5">REV-2026-0000</p>
+          </div>
+          <div class="text-left sm:text-right">
+            <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Recorded Timestamp</p>
+            <p id="timestampDisplay" class="text-xs sm:text-sm font-medium text-slate-700 mt-0.5">--</p>
+          </div>
+        </div>
+
+        <!-- Summary of 3 Choices -->
+        <div class="divide-y divide-slate-100 rounded-xl border border-slate-200 overflow-hidden">
+          <div id="receiptNameRow" class="hidden p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 bg-slate-50/60">
+            <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">Policyholder Name</span>
+            <span id="receiptNameValue" class="text-sm font-bold text-slate-900"></span>
+          </div>
+          <div id="receiptPolicyRow" class="hidden p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 bg-white">
+            <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">Policy Number</span>
+            <span id="receiptPolicyValue" class="text-sm font-mono font-bold text-slate-900"></span>
+          </div>
+          <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 bg-white">
+            <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">1. Revival Option</span>
+            <span id="summaryOption" class="text-sm font-bold text-slate-900">--</span>
+          </div>
+          <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 bg-slate-50/60">
+            <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">2. Mode of Process</span>
+            <span id="summaryMode" class="text-sm font-bold text-slate-900">--</span>
+          </div>
+          <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 bg-white">
+            <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">3. Preferred Timeline</span>
+            <span id="summaryTimeline" class="text-sm font-bold text-slate-900">--</span>
+          </div>
+        </div>
+
+        <!-- Officer Note -->
+        <div class="rounded-xl bg-navy-900 text-white p-4 text-xs sm:text-sm leading-relaxed">
+          <span class="font-bold text-emerald-300">Next Step:</span> Our Senior Policy Servicing &amp; Revival Officer, <span class="font-semibold">Abhishek Shrivastava</span> (Centralized Revival &amp; Maturity Settlement Cell, Head Office), will contact you shortly to guide you through the official registered process.
+        </div>
+
+        <!-- Direct WhatsApp Confirmation + Test Auto-Erase Button -->
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <a
+            id="whatsappConfirmLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            Send Confirmation on WhatsApp
+          </a>
+          <button
+            type="button"
+            id="reopenTestBtn"
+            class="px-5 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs sm:text-sm font-semibold transition cursor-pointer"
+          >
+            Simulate Re-Open Link / Back Button
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- VIEW 3: EXPIRED / ONE-TIME LINK AUTO-ERASED SCREEN           -->
+    <!-- ============================================================ -->
+    <section id="expiredView" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-8 sm:p-10 text-center max-w-xl mx-auto my-6">
+      <div class="w-16 h-16 mx-auto rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center mb-4">
+        <svg class="w-8 h-8 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+      <h2 class="text-xl font-bold text-slate-900">Link Expired &amp; Details Erased</h2>
+      <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+        This secure one-time link has expired and policy details have been erased for your security. Please contact <span class="font-semibold text-slate-900">Abhishek Shrivastava</span> (Policy Servicing Desk) for a fresh link.
+      </p>
+
+      <div class="mt-7 pt-5 border-t border-slate-100">
+        <button
+          type="button"
+          id="resetLinkBtnExpired"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs font-semibold transition cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+          Agent Demo Control: Generate Fresh Link (Reset)
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 mt-auto">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500">
+      <p>&copy; 2026 Reliance Nippon Life Insurance &bull; Demo Prototype Interface (No real financial transactions processed)</p>
+      <button
+        type="button"
+        id="resetLinkBtnFooter"
+        class="text-slate-600 hover:text-navy-900 font-semibold underline underline-offset-2 cursor-pointer"
+      >
+        Agent Demo Control: Generate Fresh Link (Reset)
+      </button>
+    </div>
+  </footer>
+
+  <!-- APPLICATION SCRIPT -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Configurable default officer WhatsApp number (digits only, with country code)
+      var DEFAULT_OFFICER_WHATSAPP = '919876543210';
+      var TOKEN_PREFIX = 'revival_token_used_';
+      var CURRENT_VIEW = 'active';
+      var HAS_ENTERED_ACTIVE = false;
+      var LAST_CONFIRMATION = null;
+
+      // DOM Elements
+      var activePortalView = document.getElementById('activePortalView');
+      var confirmationView = document.getElementById('confirmationView');
+      var expiredView = document.getElementById('expiredView');
+      var validationAlert = document.getElementById('validationAlert');
+      var validationText = document.getElementById('validationText');
+      var customDateWrapper = document.getElementById('customDateWrapper');
+      var preferredDateInput = document.getElementById('preferredDateInput');
+
+      var clientIdentityRow = document.getElementById('clientIdentityRow');
+      var clientNameWrap = document.getElementById('clientNameWrap');
+      var clientNameDisplay = document.getElementById('clientNameDisplay');
+      var policyNumberWrap = document.getElementById('policyNumberWrap');
+      var policyNumberDisplay = document.getElementById('policyNumberDisplay');
+
+      var receiptNameRow = document.getElementById('receiptNameRow');
+      var receiptNameValue = document.getElementById('receiptNameValue');
+      var receiptPolicyRow = document.getElementById('receiptPolicyRow');
+      var receiptPolicyValue = document.getElementById('receiptPolicyValue');
+      var whatsappConfirmLink = document.getElementById('whatsappConfirmLink');
+
+      var timerDays = document.getElementById('timerDays');
+      var timerHours = document.getElementById('timerHours');
+      var timerMinutes = document.getElementById('timerMinutes');
+      var timerSeconds = document.getElementById('timerSeconds');
+
+      // Parse optional n, p, w, t from URL hash (#n=Ramesh+Kumar&p=RNL884920&t=ABX92K7)
+      function parseHashParams() {
+        var rawHash = (window.location.hash || '').replace(/^#/, '');
+        var params = new URLSearchParams(rawHash.replace(/\+/g, '%20'));
+        var name = (params.get('n') || '').trim();
+        var policy = (params.get('p') || '').trim();
+        var phone = (params.get('w') || '').replace(/\D/g, '').trim();
+        var token = (params.get('t') || 'DEFAULT').trim() || 'DEFAULT';
+
+        return {
+          name: name,
+          policy: policy,
+          phone: phone || DEFAULT_OFFICER_WHATSAPP,
+          token: token
+        };
+      }
+
+      var linkParams = parseHashParams();
+
+      function getTokenStorageKey() {
+        return TOKEN_PREFIX + encodeURIComponent(linkParams.token);
+      }
+
+      function readTokenUsed() {
+        var key = getTokenStorageKey();
+        try {
+          if (sessionStorage.getItem(key) === 'true') return true;
+        } catch (err) {
+          // Ignore storage restrictions
+        }
+        try {
+          if (localStorage.getItem(key) === 'true') return true;
+        } catch (err) {
+          // Ignore storage restrictions
+        }
+        return false;
+      }
+
+      function writeTokenUsed() {
+        var key = getTokenStorageKey();
+        try {
+          sessionStorage.setItem(key, 'true');
+        } catch (err) {
+          // Ignore storage restrictions
+        }
+        try {
+          localStorage.setItem(key, 'true');
+        } catch (err) {
+          // Ignore storage restrictions
+        }
+      }
+
+      function clearTokenUsed() {
+        var key = getTokenStorageKey();
+        try {
+          sessionStorage.removeItem(key);
+        } catch (err) {
+          // Ignore storage restrictions
+        }
+        try {
+          localStorage.removeItem(key);
+        } catch (err) {
+          // Ignore storage restrictions
+        }
+      }
+
+      // Render optional Name / Policy No fields only when non-empty
+      function applyOptionalIdentity() {
+        var hasName = Boolean(linkParams.name);
+        var hasPolicy = Boolean(linkParams.policy);
+
+        if (hasName) {
+          clientNameDisplay.textContent = linkParams.name;
+          clientNameWrap.classList.remove('hidden');
+        } else {
+          clientNameDisplay.textContent = '';
+          clientNameWrap.classList.add('hidden');
+        }
+
+        if (hasPolicy) {
+          policyNumberDisplay.textContent = linkParams.policy;
+          policyNumberWrap.classList.remove('hidden');
+        } else {
+          policyNumberDisplay.textContent = '';
+          policyNumberWrap.classList.add('hidden');
+        }
+
+        if (hasName || hasPolicy) {
+          clientIdentityRow.classList.remove('hidden');
+        } else {
+          clientIdentityRow.classList.add('hidden');
+        }
+      }
+
+      function buildWhatsAppUrl(summaryData) {
+        var lines = [
+          'Reliance Nippon Life — Revival Preference Confirmed',
+          'Ref ID: ' + summaryData.refId,
+          'Token: ' + summaryData.token
+        ];
+        if (summaryData.name) lines.push('Policyholder: ' + summaryData.name);
+        if (summaryData.policy) lines.push('Policy No: ' + summaryData.policy);
+        lines.push('Option: ' + summaryData.option);
+        lines.push('Mode: ' + summaryData.mode);
+        lines.push('Timeline: ' + summaryData.timeline);
+
+        return 'https://wa.me/' + encodeURIComponent(summaryData.phone) + '?text=' + encodeURIComponent(lines.join('\n'));
+      }
+
+      // Live Countdown Timer (initialized to 2d 14h 22m 00s)
+      var remainingSeconds = (2 * 86400) + (14 * 3600) + (22 * 60);
+
+      function renderTimer() {
+        if (remainingSeconds < 0) remainingSeconds = 0;
+        var d = Math.floor(remainingSeconds / 86400);
+        var h = Math.floor((remainingSeconds % 86400) / 3600);
+        var m = Math.floor((remainingSeconds % 3600) / 60);
+        var s = remainingSeconds % 60;
+
+        timerDays.textContent = String(d).padStart(2, '0');
+        timerHours.textContent = String(h).padStart(2, '0');
+        timerMinutes.textContent = String(m).padStart(2, '0');
+        timerSeconds.textContent = String(s).padStart(2, '0');
+      }
+
+      renderTimer();
+      setInterval(function () {
+        if (remainingSeconds > 0) {
+          remainingSeconds -= 1;
+          renderTimer();
+        }
+      }, 1000);
+
+      // Show/Hide Views
+      function showView(viewName) {
+        CURRENT_VIEW = viewName;
+        activePortalView.classList.add('hidden');
+        confirmationView.classList.add('hidden');
+        expiredView.classList.add('hidden');
+
+        if (viewName === 'active') {
+          activePortalView.classList.remove('hidden');
+          HAS_ENTERED_ACTIVE = true;
+        } else if (viewName === 'confirmed') {
+          confirmationView.classList.remove('hidden');
+        } else {
+          expiredView.classList.remove('hidden');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Check One-Time Token on Load
+      function checkTokenState() {
+        linkParams = parseHashParams();
+        applyOptionalIdentity();
+        if (readTokenUsed()) {
+          showView('expired');
+        } else {
+          showView('active');
+        }
+      }
+
+      // Mark Token as Used & Show Expired Screen
+      function expireAndErase() {
+        writeTokenUsed();
+        showView('expired');
+      }
+
+      // Reset Demo Link
+      function resetFreshLink() {
+        clearTokenUsed();
+        HAS_ENTERED_ACTIVE = false;
+        LAST_CONFIRMATION = null;
+        // Reset radios and validation
+        var optionInputs = document.querySelectorAll('input[name="revivalOption"], input[name="processMode"]');
+        optionInputs.forEach(function (input) {
+          input.checked = false;
+        });
+        var withinRadio = document.querySelector('input[name="timelineOption"][value="within"]');
+        if (withinRadio) withinRadio.checked = true;
+
+        syncCardStyles('revivalOption');
+        syncCardStyles('processMode');
+        syncCardStyles('timelineOption');
+        updateDateVisibility();
+        hideValidationError();
+        setDefaultDate();
+        applyOptionalIdentity();
+        showView('active');
+      }
+
+      // Update Card Selection Visuals
+      function syncCardStyles(groupName) {
+        var cards = document.querySelectorAll('.option-card[data-group="' + groupName + '"]');
+        cards.forEach(function (card) {
+          var input = card.querySelector('input[type="radio"]');
+          var indicator = card.querySelector('.check-indicator');
+          var dot = indicator ? indicator.querySelector('span') : null;
+
+          if (input && input.checked) {
+            card.classList.add('selected');
+            if (indicator) {
+              indicator.classList.remove('border-slate-300');
+              indicator.classList.add('border-navy-900');
+            }
+            if (dot) dot.classList.remove('hidden');
+          } else {
+            card.classList.remove('selected');
+            if (indicator) {
+              indicator.classList.add('border-slate-300');
+              indicator.classList.remove('border-navy-900');
+            }
+            if (dot) dot.classList.add('hidden');
+          }
+        });
+      }
+
+      // Toggle Date Picker Visibility
+      function updateDateVisibility() {
+        var selectedTimeline = document.querySelector('input[name="timelineOption"]:checked');
+        if (selectedTimeline && selectedTimeline.value === 'after') {
+          customDateWrapper.classList.remove('collapsed');
+          customDateWrapper.classList.add('expanded');
+        } else {
+          customDateWrapper.classList.remove('expanded');
+          customDateWrapper.classList.add('collapsed');
+        }
+      }
+
+      // Validation Helpers
+      function showValidationError(message) {
+        validationText.textContent = message;
+        validationAlert.classList.remove('hidden');
+        validationAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      function hideValidationError() {
+        validationAlert.classList.add('hidden');
+      }
+
+      // Generate Reference ID
+      function generateRefId() {
+        var randomNum = Math.floor(1000 + Math.random() * 9000);
+        return 'REV-2026-' + randomNum;
+      }
+
+      // Attach Radio Listeners
+      ['revivalOption', 'processMode', 'timelineOption'].forEach(function (group) {
+        var inputs = document.querySelectorAll('input[name="' + group + '"]');
+        inputs.forEach(function (input) {
+          input.addEventListener('change', function () {
+            syncCardStyles(group);
+            if (group === 'timelineOption') {
+              updateDateVisibility();
+            }
+            hideValidationError();
+          });
+        });
+      });
+
+      // Confirm Button Handler
+      document.getElementById('confirmBtn').addEventListener('click', function () {
+        var selectedOption = document.querySelector('input[name="revivalOption"]:checked');
+        var selectedMode = document.querySelector('input[name="processMode"]:checked');
+        var selectedTimeline = document.querySelector('input[name="timelineOption"]:checked');
+
+        if (!selectedOption) {
+          showValidationError('Please select a Revival Option (Step 1) to proceed.');
+          return;
+        }
+        if (!selectedMode) {
+          showValidationError('Please select a Mode of Process (Step 2) to proceed.');
+          return;
+        }
+
+        var timelineSummary = 'Within 3-Day Waiver Window (₹0 Late Fee)';
+        if (selectedTimeline && selectedTimeline.value === 'after') {
+          if (!preferredDateInput.value) {
+            showValidationError('Please choose a valid preferred date in Step 3.');
+            return;
+          }
+          timelineSummary = 'After 3-Day Window — Preferred Date: ' + preferredDateInput.value;
+        }
+
+        hideValidationError();
+
+        var refId = generateRefId();
+        var timestamp = new Date().toLocaleString('en-IN', {
+          dateStyle: 'medium',
+          timeStyle: 'short'
+        });
+
+        LAST_CONFIRMATION = {
+          refId: refId,
+          token: linkParams.token,
+          name: linkParams.name,
+          policy: linkParams.policy,
+          phone: linkParams.phone,
+          option: selectedOption.value,
+          mode: selectedMode.value,
+          timeline: timelineSummary
+        };
+
+        // Populate Confirmation Screen (only showing non-empty Name / Policy No)
+        document.getElementById('refIdDisplay').textContent = refId;
+        document.getElementById('timestampDisplay').textContent = timestamp;
+
+        if (linkParams.name) {
+          receiptNameValue.textContent = linkParams.name;
+          receiptNameRow.classList.remove('hidden');
+        } else {
+          receiptNameValue.textContent = '';
+          receiptNameRow.classList.add('hidden');
+        }
+
+        if (linkParams.policy) {
+          receiptPolicyValue.textContent = linkParams.policy;
+          receiptPolicyRow.classList.remove('hidden');
+        } else {
+          receiptPolicyValue.textContent = '';
+          receiptPolicyRow.classList.add('hidden');
+        }
+
+        document.getElementById('summaryOption').textContent = selectedOption.value;
+        document.getElementById('summaryMode').textContent = selectedMode.value;
+        document.getElementById('summaryTimeline').textContent = timelineSummary;
+        whatsappConfirmLink.href = buildWhatsAppUrl(LAST_CONFIRMATION);
+
+        // Immediately lock token as USED in sessionStorage + localStorage
+        writeTokenUsed();
+
+        showView('confirmed');
+      });
+
+      // Back / Visibility lock after user has viewed the active portal
+      window.addEventListener('popstate', function () {
+        if (HAS_ENTERED_ACTIVE && CURRENT_VIEW === 'active') {
+          expireAndErase();
+        }
+      });
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'hidden' && HAS_ENTERED_ACTIVE && CURRENT_VIEW === 'active') {
+          writeTokenUsed();
+        }
+      });
+
+      window.addEventListener('hashchange', function () {
+        checkTokenState();
+      });
+
+      // Simulated Back / Link Close / Re-Open Buttons
+      document.getElementById('simulateBackBtn').addEventListener('click', expireAndErase);
+      document.getElementById('reopenTestBtn').addEventListener('click', expireAndErase);
+
+      // Reset Buttons
+      document.getElementById('resetLinkBtnExpired').addEventListener('click', resetFreshLink);
+      document.getElementById('resetLinkBtnFooter').addEventListener('click', resetFreshLink);
+
+      // Initial Boot
+      setDefaultDate();
+      syncCardStyles('revivalOption');
+      syncCardStyles('processMode');
+      syncCardStyles('timelineOption');
+      updateDateVisibility();
+      checkTokenState();
+    })();
+  </script>
+</body>
+</html>
