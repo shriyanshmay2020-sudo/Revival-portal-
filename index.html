@@ -745,7 +745,7 @@
         lines.push('Mode: ' + summaryData.mode);
         lines.push('Timeline: ' + summaryData.timeline);
 
-        return 'https://wa.me/' + encodeURIComponent(summaryData.phone) + '?text=' + encodeURIComponent(lines.join('\n'));
+        return 'https://wa.me/?text=' + encodeURIComponent(lines.join('\n'));
       }
 
       // Live Countdown Timer (initialized to 2d 14h 22m 00s)
